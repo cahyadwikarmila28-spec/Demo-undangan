@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan Sunarsih & Kiyatno</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght=400;600;700&family=Poppins:wght=300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f0f;
+            color: #f5f1e8;
+            overflow-x: hidden;
+        }
+
+        /* Modifikasi section untuk memisahkan halaman PDF dengan rapi */
+        section {
+            padding: 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            page-break-after: always;
+            /* Memaksa PDF membuat halaman baru setelah section selesai */
+            break-after: page;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.75)), url('foto-pengantin.jpeg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            width: 100%;
+        }
+
+        .hero h4 {
+            font-size: 16px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            color: #d6b36d;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 45px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #fff;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #f0e6d2;
+        }
+
+        .btn-open {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            background: #c9a25d;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 600px;
+            /* Diperkecil agar pas dengan lebar kertas PDF portrait */
+            margin: auto;
+            width: 100%;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            color: #d6b36d;
+            margin-bottom: 15px;
+        }
+
+        .title p {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: #1b1b1b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Ubah Grid menjadi susunan vertikal agar tidak menyempit di PDF */
+        .mempelai {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .mempelai-box {
+            text-align: center;
+            background: #141414;
+            padding: 25px 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(214, 179, 109, 0.15);
+        }
+
+        .mempelai-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: #d6b36d;
+            margin-bottom: 8px;
+        }
+
+        .mempelai-box p {
+            line-height: 1.6;
+            color: #eee;
+            font-size: 14px;
+        }
+
+        .event h3 {
+            color: #d6b36d;
+            margin-bottom: 12px;
+            font-size: 26px;
+            font-family: 'Cormorant Garamond', serif;
+            border-bottom: 1px solid rgba(214, 179, 109, 0.2);
+            padding-bottom: 5px;
+        }
+
+        .event p {
+            line-height: 1.8;
+            color: #f1f1f1;
+            font-size: 14px;
+        }
+
+        .quote {
+            text-align: center;
+            font-style: italic;
+            line-height: 2;
+            color: #ddd;
+            font-size: 15px;
+            padding: 0 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px 20px;
+            background: #0a0a0a;
+            color: #d6b36d;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* ATURAN KHUSUS SAAT DI-EXPORT JADI PDF */
+        @media print {
+            body {
+                background: #0f0f0f !important;
+                color: #f5f1e8 !important;
+                -webkit-print-color-adjust: exact;
+                /* Memaksa warna background gelap tetap ikut tercetak */
+                print-color-adjust: exact;
+            }
+
+            section {
+                min-height: 100vh !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+
+            .btn-open {
+                display: none;
+                /* Menyembunyikan tombol buka undangan di PDF */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h4>THE WEDDING OF</h4>
+            <h1>Sunarsih <br>&<br> Kiyatno</h1>
+            <p>Senin, 25 Mei 2026</p>
+            <a href="#undangan" class="btn-open">Buka Undangan</a>
+        </div>
+    </section>
+
+    <section id="undangan">
+        <div class="container">
+            <div class="title">
+                <h2>Assalamu’alaikum Wr. Wb.</h2>
+                <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan
+                    putra-putri kami.</p>
+            </div>
+
+            <div class="mempelai">
+                <div class="mempelai-box">
+                    <h3>Sunarsih</h3>
+                    <p>Putri dari :<br>Alm. Bpk Marto Miarjo & Ibu Supiyah</p>
+                </div>
+
+                <div class="mempelai-box">
+                    <h3>Kiyatno</h3>
+                    <p>Putra dari :<br>Bpk Mashuri & Ibu Munah</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="card event">
+            <h3>Akad Nikah</h3>
+            <p>
+                <b>Hari & Tanggal :</b> Senin, 25 Mei 2026 <br>
+                <b>Pukul :</b> - <br>
+                <b>Tempat :</b> KUA Jeruklegi
+            </p>
+        </div>
+
+        <div class="card event">
+            <h3>Resepsi</h3>
+            <p>
+                <b>Hari & Tanggal :</b> Senin, 25 Mei 2026 <br>
+                <b>Pukul :</b> 10.00 s/d selesai <br>
+                <b>Alamat :</b><br>
+                Jalan Madukara RT02/02 <br>
+                Tritih Wetan Jeruklegi - Cilacap
+            </p>
+        </div>
+    </div>
+    </section>
+
+    <div class="container">
+        <div class="title">
+            <h2>Turut Mengundang</h2>
+        </div>
+
+        <div class="card">
+            <p style="line-height:2;">
+                1. Ibu Supiyah <br>
+                2. Alm. Bpk Marto Miarjo <br>
+                3. Bpk Tumin <br>
+                4. Ibu Sinah <br>
+                5. Ibu Sajem <br>
+                6. Alm. Bpk Hadi Sarun
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="quote">
+            “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri
+            supaya kamu mendapat ketenangan hati dan dijadikan-Nya kasih sayang di antara kamu.”
+            <br><br>
+            — QS. Ar-Rum : 21
+        </div>
+    </div>
+    </section>
+
+    <div class="footer">
+        BY VNCY
+    </div>
+
+</body>
+
+</html>
